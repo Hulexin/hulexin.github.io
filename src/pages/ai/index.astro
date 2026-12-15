@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('ai')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// 自动汇总所有 topic 与 tags，以后新增文章会自动生成对应筛选项
+const topics = Array.from(new Set(posts.map((p) => p.data.topic)));
+const tags = Array.from(new Set(posts.flatMap((p) => p.data.tags)));
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+
+function splitTitle(title: string, highlight?: string) {
+  if (!highlight || !title.includes(highlight)) return [{ text: title, hl: false }];
+  const idx = title.indexOf(highlight);
+  return [
+    { text: title.slice(0, idx), hl: false },
+    { text: highlight, hl: true },
+    { text: title.slice(idx + highlight.length), hl: false },
+  ];
+}
+---
+
+<BaseLayout title="AI Lab · K. LIFEAS.WORK" active="ai">
+  <div class="container">
+    <header class="page-header">
+      <span class="section-label">MODULE 03 // AI LAB</span>
+      <h1>AI 实践与创作</h1>
+      <p>记录使用 AI 制作图文、视频、代码与工作流的真实过程，支持按分类或标签即时筛选。</p>
+
+      <!-- 按分类（topic）与标签（tags）筛选 -->
+      <div class="filter-bar" id="ai-filter-bar" role="group" aria-label="AI 文章分类筛选">
+        <button type="button" class="filter-pill is-active" data-filter="all">
+          All ({posts.length})
+        </button>
+        {topics.map((topic) => (
+          <button type="button" class="filter-pill" data-filter={`topic:${topic}`}>
+            {topic}
+          </button>
+        ))}
+        {tags.map((tag) => (
+          <button type="button" class="filter-pill" data-filter={`tag:${tag}`}>
+            #{tag}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div class="post-list" id="ai-post-list" style="padding-bottom: 84px;">
+      {posts.map((post) => (
+        <a
+          href={`/ai/${post.id}`}
+          class="post-row"
+          data-topic={post.data.topic}
+          data-tags={post.data.tags.join(',')}
+        >
+          <time class="post-date">{formatDate(post.data.date)}</time>
+          <div>
+            <h3 class="post-title">
+              {splitTitle(post.data.title, post.data.highlight).map((part) =>
+                part.hl ? <span class="kw-highlight">{part.text}</span> : part.text
+              )}
+            </h3>
+            <p class="post-desc">{post.data.description}</p>
+          </div>
+          <span class="post-cat">{post.data.topic}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#ai-filter-bar .filter-pill');
+  const rows = document.querySelectorAll<HTMLElement>('#ai-post-list .post-row');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const filter = btn.dataset.filter || 'all';
+      rows.forEach((row) => {
+        if (filter === 'all') {
+          row.style.display = '';
+          return;
+        }
+        if (filter.startsWith('topic:')) {
+          const val = filter.slice(6);
+          row.style.display = row.dataset.topic === val ? '' : 'none';
+        } else if (filter.startsWith('tag:')) {
+          const val = filter.slice(4);
+          const list = (row.dataset.tags || '').split(',');
+          row.style.display = list.includes(val) ? '' : 'none';
+        }
+      });
+    });
+  });
+</script>

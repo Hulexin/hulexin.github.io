@@ -1,0 +1,490 @@
+---
+---
+
+<section class="hero-stage" id="hero-stage">
+  <!-- 极细建筑网格背景与缓慢呼吸光晕 -->
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-ambient-orb" aria-hidden="true"></div>
+
+  <!-- 四角极简取景框线 -->
+  <span class="reticle tl" aria-hidden="true"></span>
+  <span class="reticle tr" aria-hidden="true"></span>
+  <span class="reticle bl" aria-hidden="true"></span>
+  <span class="reticle br" aria-hidden="true"></span>
+
+  <!-- 漂浮的系统状态小标签 & 缓慢旋转装饰元素 -->
+  <div class="status-tag tag-tl" aria-hidden="true">
+    <span class="status-dot"></span> 穷则独善其身，达则福泽万物。
+  </div>
+
+  <div class="status-tag tag-bl" aria-hidden="true">
+    SHOPIFY // AI_LAB_
+  </div>
+
+  <div class="status-tag tag-mr" aria-hidden="true">
+    DATA_ARCHIVE.01
+  </div>
+
+  <!-- 右上角缓慢旋转的克莱因蓝图标：白模式太阳 / 黑模式星星 -->
+  <div class="floating-starburst" aria-hidden="true">
+    <!-- 白模式：极简太阳图标 -->
+    <svg class="icon-sun" width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.4" />
+      <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <line x1="14" y1="2.5" x2="14" y2="5.5" />
+        <line x1="14" y1="22.5" x2="14" y2="25.5" />
+        <line x1="2.5" y1="14" x2="5.5" y2="14" />
+        <line x1="22.5" y1="14" x2="25.5" y2="14" />
+        <line x1="5.9" y1="5.9" x2="8" y2="8" />
+        <line x1="20" y1="20" x2="22.1" y2="22.1" />
+        <line x1="22.1" y1="5.9" x2="20" y2="8" />
+        <line x1="8" y1="20" x2="5.9" y2="22.1" />
+      </g>
+    </svg>
+
+    <!-- 黑模式：极简五角星图标 -->
+    <svg class="icon-star" width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path
+        d="M14 3L17.1 9.6L24.4 10.6L19 15.7L20.4 23L14 19.4L7.6 23L9 15.7L3.6 10.6L10.9 9.6L14 3Z"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <!-- 左侧缓慢漂浮的细线圆环 -->
+  <div class="floating-ring" aria-hidden="true"></div>
+
+  <!-- 中心粒子文字画布 -->
+  <div class="hero-center">
+    <div class="canvas-wrap">
+      <canvas id="particle-title" aria-label="LIFEAS.WORK"></canvas>
+    </div>
+
+    <p class="hero-subtitle">
+      Exploring the intersection of Shopify, AI workflows, and digital craft.
+      <span class="subtitle-sub">记录跨境独立站实战、AI 创作过程与持续沉淀的学习笔记。</span>
+    </p>
+
+    <a href="#main-content" class="scroll-cue">
+      <span>&gt; initiate_scroll()</span>
+      <span class="cue-cursor" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero-stage {
+    position: relative;
+    min-height: calc(100vh - 60px);
+    min-height: calc(100svh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 50%, black 38%, transparent 88%);
+    pointer-events: none;
+  }
+
+  .hero-ambient-orb {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--klein-soft) 0%, transparent 70%);
+    filter: blur(48px);
+    pointer-events: none;
+    animation: breathe 14s ease-in-out infinite;
+  }
+
+  /* 四角准星 */
+  .reticle {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--border);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .reticle.tl { top: 28px; left: 28px; border-width: 1.5px 0 0 1.5px; }
+  .reticle.tr { top: 28px; right: 28px; border-width: 1.5px 1.5px 0 0; }
+  .reticle.bl { bottom: 28px; left: 28px; border-width: 0 0 1.5px 1.5px; }
+  .reticle.br { bottom: 28px; right: 28px; border-width: 0 1.5px 1.5px 0; }
+
+  /* 漂浮系统状态小标签 */
+  .status-tag {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    opacity: 0.78;
+  }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--klein);
+    animation: pulse-soft 4s ease-in-out infinite;
+  }
+
+  .tag-tl {
+    top: 15%;
+    left: 11%;
+    animation: float-slow 11s ease-in-out infinite;
+  }
+
+  .tag-bl {
+    bottom: 20%;
+    left: 15%;
+    animation: float-slow 13s ease-in-out infinite reverse;
+  }
+
+  .tag-mr {
+    top: 56%;
+    right: 10%;
+    animation: float-slow 12s ease-in-out 1.5s infinite;
+  }
+
+  .floating-starburst {
+    position: absolute;
+    top: 17%;
+    right: 19%;
+    color: var(--klein);
+    opacity: 0.78;
+    pointer-events: none;
+    animation: spin-very-slow 32s linear infinite;
+  }
+
+  .floating-starburst .icon-star {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .floating-starburst .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .floating-starburst .icon-star {
+    display: block;
+  }
+
+  .floating-ring {
+    position: absolute;
+    bottom: 22%;
+    right: 22%;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px dashed var(--border);
+    pointer-events: none;
+    animation: spin-very-slow 36s linear infinite reverse;
+  }
+
+  .hero-center {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  #particle-title {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+
+  .subtitle-sub {
+    display: block;
+    font-size: 0.86rem;
+    margin-top: 4px;
+    opacity: 0.85;
+  }
+
+  .scroll-cue {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+
+  .scroll-cue:hover {
+    border-color: var(--klein);
+    color: var(--text);
+    transform: translateY(2px);
+  }
+
+  .cue-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    background: var(--klein);
+    animation: blink-soft 1.4s steps(2, start) infinite;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+  }
+
+  @keyframes spin-very-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes blink-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+  }
+
+  @media (max-width: 680px) {
+    .canvas-wrap { height: 120px; }
+    .tag-tl, .tag-bl, .tag-mr, .floating-ring { display: none; }
+    .reticle { width: 12px; height: 12px; }
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('particle-title') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const text = 'LIFEAS.WORK';
+
+    interface Particle {
+      x: number;
+      y: number;
+      originX: number;
+      originY: number;
+      vx: number;
+      vy: number;
+      size: number;
+      color: string;
+      isAccent: boolean;
+    }
+
+    let particles: Particle[] = [];
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const mouse = { x: -9999, y: -9999, active: false };
+    const REPULSE_RADIUS = 115;
+
+    function getPalette() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        primary: isDark ? '#f4f4f6' : '#0a0a0a',
+        secondary: isDark ? '#8a8a96' : '#6c6c72',
+        accent: isDark ? '#295bff' : '#002fa7',
+      };
+    }
+
+    function buildParticles() {
+      if (!canvas || !ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      if (width === 0 || height === 0) return;
+
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 离屏绘制文字以采样点阵
+      const offscreen = document.createElement('canvas');
+      offscreen.width = Math.floor(width);
+      offscreen.height = Math.floor(height);
+      const octx = offscreen.getContext('2d');
+      if (!octx) return;
+
+      const fontSize = Math.min(width * 0.135, 118);
+      octx.fillStyle = '#000';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif`;
+      octx.fillText(text, width / 2, height / 2);
+
+      const imgData = octx.getImageData(0, 0, offscreen.width, offscreen.height).data;
+      const step = width < 520 ? 3 : 4;
+      const palette = getPalette();
+
+      particles = [];
+      for (let y = 0; y < offscreen.height; y += step) {
+        for (let x = 0; x < offscreen.width; x += step) {
+          const idx = (y * offscreen.width + x) * 4;
+          if (imgData[idx + 3] > 128) {
+            const rand = Math.random();
+            const isAccent = rand > 0.83;
+            const color = isAccent
+              ? palette.accent
+              : rand > 0.45
+                ? palette.primary
+                : palette.secondary;
+
+            particles.push({
+              x: x + (Math.random() - 0.5) * 28,
+              y: y + (Math.random() - 0.5) * 28,
+              originX: x,
+              originY: y,
+              vx: 0,
+              vy: 0,
+              size: width < 520 ? 1.25 : 1.55,
+              color,
+              isAccent,
+            });
+          }
+        }
+      }
+    }
+
+    function recolorParticles() {
+      const palette = getPalette();
+      for (const p of particles) {
+        if (p.isAccent) {
+          p.color = palette.accent;
+        } else {
+          p.color = Math.random() > 0.45 ? palette.primary : palette.secondary;
+        }
+      }
+    }
+
+    function animate() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        if (mouse.active) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < REPULSE_RADIUS && dist > 0.01) {
+            const force = (REPULSE_RADIUS - dist) / REPULSE_RADIUS;
+            const angle = Math.atan2(dy, dx);
+            // 轻柔的星尘推力，避免生硬弹跳
+            p.vx += Math.cos(angle) * force * 1.9;
+            p.vy += Math.sin(angle) * force * 1.9;
+          }
+        }
+
+        // 缓慢、柔顺地回到原位
+        p.vx += (p.originX - p.x) * 0.045;
+        p.vy += (p.originY - p.y) * 0.045;
+
+        // 柔和阻尼
+        p.vx *= 0.84;
+        p.vy *= 0.84;
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      mouse.active = true;
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      mouse.active = false;
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = touch.clientX - rect.left;
+      mouse.y = touch.clientY - rect.top;
+      mouse.active = true;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
+      mouse.active = false;
+    });
+
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(buildParticles, 180);
+    });
+
+    // 监听明暗主题切换，实时刷新粒子色彩
+    const observer = new MutationObserver(() => recolorParticles());
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
+    buildParticles();
+    animate();
+  }
+</script>

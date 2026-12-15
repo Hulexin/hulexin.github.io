@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShopifyDocsView from '../../components/ShopifyDocsView.astro';
+
+export async function getStaticPaths() {
+  const allDocs = await getCollection('shopify');
+  return allDocs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc, allDocs },
+  }));
+}
+
+const { doc, allDocs } = Astro.props;
+---
+
+<BaseLayout title={`${doc.data.title} · Shopify 知识库`} description={doc.data.description} active="shopify">
+  <ShopifyDocsView doc={doc} allDocs={allDocs} />
+</BaseLayout>

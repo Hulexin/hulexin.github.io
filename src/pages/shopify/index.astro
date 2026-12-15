@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShopifyDocsView from '../../components/ShopifyDocsView.astro';
+
+const allDocs = await getCollection('shopify');
+const firstDoc = [...allDocs].sort((a, b) => a.data.order - b.data.order)[0];
+---
+
+<BaseLayout title={`${firstDoc.data.title} · Shopify 知识库`} description={firstDoc.data.description} active="shopify">
+  <ShopifyDocsView doc={firstDoc} allDocs={allDocs} />
+</BaseLayout>

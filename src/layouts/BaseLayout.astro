@@ -1,0 +1,183 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+}
+
+const {
+  title,
+  description = 'K. 的个人数字空间：Shopify 建站知识库、跨境出海与 AI 实践记录。',
+  active = '',
+} = Astro.props;
+
+const navItems = [
+  { href: '/', label: '首页', key: 'home' },
+  { href: '/shopify', label: 'Shopify建站教程', key: 'shopify' },
+  { href: '/cross-border', label: '跨境出海', key: 'cross-border' },
+  { href: '/ai', label: 'AI Lab', key: 'ai' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230a0a0a%22/><circle cx=%2276%22 cy=%2224%22 r=%2210%22 fill=%22%23002fa7%22/><text x=%2246%22 y=%2270%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2264%22 font-weight=%22700%22 fill=%22%23fff%22>K</text></svg>"
+    />
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <div class="brand-group">
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+
+          <a href="/" class="brand" aria-label="K. 首页">
+            <span class="brand-k">K<span class="brand-period">.</span></span>
+          </a>
+        </div>
+
+        <nav class="nav-links" aria-label="主导航">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={['nav-link', { active: active === item.key }]}
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <div class="nav-dropdown">
+            <button type="button" class="nav-link dropdown-trigger" aria-haspopup="true">
+              工具 <span class="chevron">▾</span>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="/tools/" class="dropdown-item" role="menuitem">
+                <span>Bookmarks</span>
+                <span class="dropdown-sub">K Menu ↗</span>
+              </a>
+              <a
+                href="https://lifeas.work/xhscard/"
+                class="dropdown-item"
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+              >
+                <span>XHS Card</span>
+                <span class="dropdown-sub">Generator ↗</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <button class="theme-btn" id="theme-toggle" aria-label="切换黑白模式" title="切换黑白模式">
+          ◐
+        </button>
+      </div>
+
+      <!-- 移动端极简抽屉菜单 -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="container mobile-drawer-inner">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={['mobile-link', { active: active === item.key }]}
+            >
+              <span>{item.label}</span>
+              <span class="mobile-arrow">→</span>
+            </a>
+          ))}
+
+          <div class="mobile-divider">TOOLS</div>
+
+          <a href="/tools/" class="mobile-link">
+            <span>Bookmarks <small class="mobile-sub">K Menu</small></span>
+            <span class="mobile-arrow">↗</span>
+          </a>
+          <a
+            href="https://lifeas.work/xhscard/"
+            class="mobile-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>XHS Card <small class="mobile-sub">Generator</small></span>
+            <span class="mobile-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} K. · LIFEAS.WORK</span>
+        <span>LESS NOISE, MORE CRAFT · UTC+8</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById('theme-toggle');
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeDrawer = () => {
+        if (!menuBtn || !drawer) return;
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.classList.remove('is-open');
+        drawer.setAttribute('hidden', '');
+      };
+
+      menuBtn?.addEventListener('click', () => {
+        if (!drawer) return;
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        if (isOpen) {
+          closeDrawer();
+        } else {
+          menuBtn.setAttribute('aria-expanded', 'true');
+          menuBtn.classList.add('is-open');
+          drawer.removeAttribute('hidden');
+        }
+      });
+
+      drawer?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    </script>
+  </body>
+</html>

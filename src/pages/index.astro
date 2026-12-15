@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ParticleHero from '../components/ParticleHero.astro';
+
+const aiPosts = await getCollection('ai');
+const cbPosts = await getCollection('crossBorder');
+const shopifyDocs = await getCollection('shopify');
+
+const latestEntries = [
+  ...aiPosts.map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    date: p.data.date,
+    href: `/ai/${p.id}`,
+    badge: 'AI LAB',
+    highlight: p.data.highlight,
+  })),
+  ...cbPosts.map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    date: p.data.date,
+    href: `/cross-border/${p.id}`,
+    badge: 'CROSS-BORDER',
+    highlight: p.data.highlight,
+  })),
+  ...shopifyDocs
+    .filter((d) => d.data.updatedAt)
+    .map((d) => ({
+      title: d.data.title,
+      description: d.data.description,
+      date: d.data.updatedAt!,
+      href: `/shopify/${d.id}`,
+      badge: 'SHOPIFY DOCS',
+      highlight: undefined,
+    })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 6);
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+
+function splitTitle(title: string, highlight?: string) {
+  if (!highlight || !title.includes(highlight)) return [{ text: title, hl: false }];
+  const idx = title.indexOf(highlight);
+  return [
+    { text: title.slice(0, idx), hl: false },
+    { text: highlight, hl: true },
+    { text: title.slice(idx + highlight.length), hl: false },
+  ];
+}
+---
+
+<BaseLayout title="K. · LIFEAS.WORK" active="home">
+  <ParticleHero />
+
+  <div class="container content-section" id="main-content">
+    <div class="section-head">
+      <span class="section-label">01 // Index & Modules</span>
+      <span class="section-label">4 MODULES</span>
+    </div>
+
+    <div class="arch-grid">
+      <a href="/shopify" class="arch-card">
+        <div class="arch-num">
+          <span>01</span>
+          <span class="arch-arrow">↗</span>
+        </div>
+        <div>
+          <h3>Shopify 建站教程</h3>
+          <p>知识库文档形式，系统整理从账号准备、域名绑定、主题装修到收款上线的完整流程。</p>
+        </div>
+      </a>
+
+      <a href="/cross-border" class="arch-card">
+        <div class="arch-num">
+          <span>02</span>
+          <span class="arch-arrow">↗</span>
+        </div>
+        <div>
+          <h3>跨境出海</h3>
+          <p>独立站增长与流量实战，涵盖 SEO、GEO（AI 搜索优化）与 Meta / Google 广告投放。</p>
+        </div>
+      </a>
+
+      <a href="/ai" class="arch-card">
+        <div class="arch-num">
+          <span>03</span>
+          <span class="arch-arrow">↗</span>
+        </div>
+        <div>
+          <h3>AI 实践与创作</h3>
+          <p>拆解 AI 生图、视频、Vibe Coding 与提示词工作流，支持按分类与标签检索。</p>
+        </div>
+      </a>
+
+      <div class="arch-card is-reserved" aria-disabled="true">
+        <div class="arch-num">
+          <span>04</span>
+          <span class="arch-arrow">—</span>
+        </div>
+        <div>
+          <h3>Reserved // 保留板块</h3>
+          <p>预留空间，用于后续新的实验项目或专栏内容。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-label">02 // Latest Entries</span>
+      <a href="/ai" class="section-link">EXPLORE AI LAB →</a>
+    </div>
+
+    <div class="post-list">
+      {latestEntries.map((item) => (
+        <a href={item.href} class="post-row">
+          <time class="post-date">{formatDate(item.date)}</time>
+          <div>
+            <h3 class="post-title">
+              {splitTitle(item.title, item.highlight).map((part) =>
+                part.hl ? <span class="kw-highlight">{part.text}</span> : part.text
+              )}
+            </h3>
+            <p class="post-desc">{item.description}</p>
+          </div>
+          <span class="post-cat">{item.badge}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

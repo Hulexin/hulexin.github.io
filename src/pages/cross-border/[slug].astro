@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('crossBorder');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+
+function splitTitle(title: string, highlight?: string) {
+  if (!highlight || !title.includes(highlight)) return [{ text: title, hl: false }];
+  const idx = title.indexOf(highlight);
+  return [
+    { text: title.slice(0, idx), hl: false },
+    { text: highlight, hl: true },
+    { text: title.slice(idx + highlight.length), hl: false },
+  ];
+}
+---
+
+<BaseLayout title={`${post.data.title} · 跨境出海`} description={post.data.description} active="cross-border">
+  <div class="container article-wrap">
+    <article>
+      <header class="article-header">
+        <div class="article-meta">
+          <a href="/cross-border" class="post-cat">CROSS-BORDER</a>
+          <span>{formatDate(post.data.date)}</span>
+          <span>/ {post.data.readingTime}</span>
+        </div>
+        <h1>
+          {splitTitle(post.data.title, post.data.highlight).map((part) =>
+            part.hl ? <span class="kw-highlight">{part.text}</span> : part.text
+          )}
+        </h1>
+        <p style="color: var(--text-muted); max-width: 680px;">{post.data.description}</p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <div class="article-footer-nav">
+        <a href="/cross-border" class="back-link">← 返回跨境出海</a>
+        <a href="#" class="back-link">↑ 顶部</a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

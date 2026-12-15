@@ -1,0 +1,147 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  doc: CollectionEntry<'shopify'>;
+  allDocs: CollectionEntry<'shopify'>[];
+}
+
+const { doc, allDocs } = Astro.props;
+const { Content, headings } = await render(doc);
+
+// 按 order 排序并按 group 分组
+const sorted = [...allDocs].sort((a, b) => a.data.order - b.data.order);
+const groups: { name: string; items: CollectionEntry<'shopify'>[] }[] = [];
+for (const item of sorted) {
+  let g = groups.find((x) => x.name === item.data.group);
+  if (!g) {
+    g = { name: item.data.group, items: [] };
+    groups.push(g);
+  }
+  g.items.push(item);
+}
+
+const currentIndex = sorted.findIndex((d) => d.id === doc.id);
+const prevDoc = currentIndex > 0 ? sorted[currentIndex - 1] : null;
+const nextDoc = currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : null;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<div class="container docs-layout">
+  <!-- 左侧操作流程目录（桌面端侧栏 / 移动端抽屉） -->
+  <div class="docs-backdrop" id="docs-backdrop" hidden></div>
+  <aside class="docs-sidebar" id="docs-sidebar" aria-label="Shopify 建站文档目录">
+    <div class="docs-mobile-head">
+      <span>SHOPIFY DOCS // 目录</span>
+      <button type="button" class="docs-close-btn" id="docs-close-btn" aria-label="关闭目录">×</button>
+    </div>
+    {groups.map((group) => (
+      <div class="docs-group">
+        <div class="docs-group-title">{group.name}</div>
+        <ul class="docs-nav-list">
+          {group.items.map((item) => (
+            <li>
+              <a
+                href={`/shopify/${item.id}`}
+                class:list={['docs-nav-link', { 'is-active': item.id === doc.id }]}
+              >
+                {item.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </aside>
+
+  <!-- 中间文档正文 -->
+  <article class="docs-main">
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="post-cat">SHOPIFY DOCS</span>
+        <span>{doc.data.group}</span>
+      </div>
+      <h1>{doc.data.title}</h1>
+      <p style="color: var(--text-muted);">{doc.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="docs-pager" aria-label="文档上下篇">
+      {prevDoc ? (
+        <a href={`/shopify/${prevDoc.id}`} class="pager-card">
+          <span class="pager-label">← 上一步</span>
+          <span class="pager-title">{prevDoc.data.title}</span>
+        </a>
+      ) : <div />}
+
+      {nextDoc ? (
+        <a href={`/shopify/${nextDoc.id}`} class="pager-card" style="text-align: right;">
+          <span class="pager-label">下一步 →</span>
+          <span class="pager-title">{nextDoc.data.title}</span>
+        </a>
+      ) : <div />}
+    </nav>
+  </article>
+
+  <!-- 右侧本页大纲 TOC -->
+  <aside class="docs-toc" aria-label="本页目录">
+    <div class="docs-group-title">ON THIS PAGE</div>
+    <ul class="docs-toc-list">
+      {tocHeadings.map((h) => (
+        <li style={h.depth === 3 ? 'padding-left: 10px;' : undefined}>
+          <a href={`#${h.slug}`} class="docs-toc-link">{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+</div>
+
+<!-- 移动端跟随浮动目录按钮 -->
+<button
+  type="button"
+  class="docs-fab"
+  id="docs-fab"
+  aria-label="展开文档目录"
+  aria-expanded="false"
+  aria-controls="docs-sidebar"
+>
+  <span class="docs-fab-dot" aria-hidden="true"></span>
+  <span>文档目录</span>
+</button>
+
+<script>
+  const fab = document.getElementById('docs-fab');
+  const sidebar = document.getElementById('docs-sidebar');
+  const backdrop = document.getElementById('docs-backdrop');
+  const closeBtn = document.getElementById('docs-close-btn');
+
+  const closeDocsDrawer = () => {
+    sidebar?.classList.remove('is-open');
+    backdrop?.setAttribute('hidden', '');
+    fab?.setAttribute('aria-expanded', 'false');
+  };
+
+  const openDocsDrawer = () => {
+    sidebar?.classList.add('is-open');
+    backdrop?.removeAttribute('hidden');
+    fab?.setAttribute('aria-expanded', 'true');
+  };
+
+  fab?.addEventListener('click', () => {
+    if (sidebar?.classList.contains('is-open')) {
+      closeDocsDrawer();
+    } else {
+      openDocsDrawer();
+    }
+  });
+
+  closeBtn?.addEventListener('click', closeDocsDrawer);
+  backdrop?.addEventListener('click', closeDocsDrawer);
+  sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDocsDrawer));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDocsDrawer();
+  });
+</script>
