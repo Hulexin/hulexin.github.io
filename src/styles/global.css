@@ -76,7 +76,7 @@ a {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 28px;
+  padding-inline: 28px;
 }
 
 /* Header */
@@ -211,10 +211,10 @@ a {
   background: var(--text);
 }
 
-.brand-group {
+.nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .mobile-menu-btn {
@@ -333,7 +333,7 @@ main {
 
 /* Swiss Grid Content Area */
 .content-section {
-  padding: 64px 0 88px;
+  padding-block: 64px 88px;
 }
 
 .section-head {
@@ -456,7 +456,7 @@ main {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr) 190px;
   gap: 40px;
-  padding: 40px 0 84px;
+  padding-block: 40px 84px;
   align-items: start;
 }
 
@@ -669,7 +669,7 @@ main {
 
 /* Article */
 .article-wrap {
-  padding: 56px 0 88px;
+  padding-block: 56px 88px;
 }
 
 .article-wrap article {
@@ -831,7 +831,7 @@ main {
   .docs-layout {
     grid-template-columns: 1fr;
     gap: 0;
-    padding: 28px 0 72px;
+    padding-block: 28px 72px;
   }
   .docs-backdrop {
     position: fixed;
@@ -930,10 +930,13 @@ main {
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 20px;
+    padding-inline: 20px;
+  }
+  .content-section {
+    padding-block: 44px 64px;
   }
   .article-wrap {
-    padding: 28px 0 56px;
+    padding-block: 28px 56px;
   }
   .article-header {
     padding-bottom: 20px;

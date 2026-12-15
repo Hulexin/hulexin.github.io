@@ -43,22 +43,9 @@ const navItems = [
   <body>
     <header class="site-header">
       <div class="container nav-inner">
-        <div class="brand-group">
-          <button
-            class="mobile-menu-btn"
-            id="mobile-menu-toggle"
-            aria-label="打开导航菜单"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-          >
-            <span class="bar"></span>
-            <span class="bar"></span>
-          </button>
-
-          <a href="/" class="brand" aria-label="K. 首页">
-            <span class="brand-k">K<span class="brand-period">.</span></span>
-          </a>
-        </div>
+        <a href="/" class="brand" aria-label="K. 首页">
+          <span class="brand-k">K<span class="brand-period">.</span></span>
+        </a>
 
         <nav class="nav-links" aria-label="主导航">
           {navItems.map((item) => (
@@ -93,9 +80,21 @@ const navItems = [
           </div>
         </nav>
 
-        <button class="theme-btn" id="theme-toggle" aria-label="切换黑白模式" title="切换黑白模式">
-          ◐
-        </button>
+        <div class="nav-actions">
+          <button class="theme-btn" id="theme-toggle" aria-label="切换黑白模式" title="切换黑白模式">
+            ◐
+          </button>
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
       </div>
 
       <!-- 移动端极简抽屉菜单 -->
@@ -173,6 +172,19 @@ const navItems = [
 
       drawer?.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', closeDrawer);
+      });
+
+      // 点击菜单及按钮以外的空白区域自动关闭
+      document.addEventListener('click', (e) => {
+        if (!drawer || drawer.hasAttribute('hidden')) return;
+        const target = e.target;
+        if (
+          target instanceof Node &&
+          !drawer.contains(target) &&
+          !menuBtn?.contains(target)
+        ) {
+          closeDrawer();
+        }
       });
 
       document.addEventListener('keydown', (e) => {
