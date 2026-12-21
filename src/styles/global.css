@@ -541,6 +541,57 @@ main {
   gap: 16px;
 }
 
+/* Shopify 知识库全局试用卡片 */
+.shopify-cta-card {
+  margin-top: 44px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--klein) 26%, var(--border));
+  background: color-mix(in srgb, var(--klein) 4.5%, var(--bg));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.shopify-cta-body {
+  min-width: 0;
+}
+
+.shopify-cta-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.shopify-cta-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.shopify-cta-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--klein);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.shopify-cta-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
 .pager-card {
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -948,5 +999,15 @@ main {
   .post-row {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+  .shopify-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .shopify-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

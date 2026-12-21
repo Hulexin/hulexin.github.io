@@ -25,6 +25,9 @@ const currentIndex = sorted.findIndex((d) => d.id === doc.id);
 const prevDoc = currentIndex > 0 ? sorted[currentIndex - 1] : null;
 const nextDoc = currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : null;
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+// 全局 Shopify 试用推广链接（可随时替换为你的专属推广链接）
+const SHOPIFY_TRIAL_URL = 'https://www.shopify.com/free-trial';
 ---
 
 <div class="container docs-layout">
@@ -68,6 +71,25 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <div class="prose">
       <Content />
     </div>
+
+    <!-- 全局 Shopify 试用广告位 -->
+    <aside class="shopify-cta-card" aria-label="Shopify 官方试用">
+      <div class="shopify-cta-body">
+        <div class="shopify-cta-title">Shopify 官方试用</div>
+        <p class="shopify-cta-desc">
+          还没有 Shopify 店铺？3 天免费试用，之后前 3 个月每月 $1。
+        </p>
+      </div>
+      <a
+        href=shopify.pxf.io/LPG6rL
+        class="shopify-cta-btn"
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+      >
+        <span>领取 Shopify 试用</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </aside>
 
     <nav class="docs-pager" aria-label="文档上下篇">
       {prevDoc ? (
