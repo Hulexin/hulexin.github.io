@@ -543,33 +543,21 @@ main {
 
 /* Shopify 知识库全局试用卡片 */
 .shopify-cta-card {
-  margin-top: 44px;
-  padding: 22px 24px;
-  border-radius: 12px;
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--klein) 26%, var(--border));
   background: color-mix(in srgb, var(--klein) 4.5%, var(--bg));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-}
-
-.shopify-cta-body {
-  min-width: 0;
-}
-
-.shopify-cta-title {
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  margin-bottom: 6px;
+  gap: 16px;
 }
 
 .shopify-cta-desc {
   font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  color: var(--text);
+  line-height: 1.55;
 }
 
 .shopify-cta-btn {
